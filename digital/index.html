@@ -143,7 +143,7 @@ h3{font-size:20px;letter-spacing:-.01em;line-height:1.3}
 .site .real{opacity:0;transition:opacity 1.4s var(--ease)}
 .site.done .real{opacity:1}
 .site .blue{transition:opacity 1.4s var(--ease)}
-.site.done .blue{opacity:.18}
+.site.done .blue{opacity:0}
 .site .ftext{font:600 32px 'Sora',sans-serif;fill:#fff;letter-spacing:-.02em}
 .site .stext{font:400 12.5px 'Sora',sans-serif;fill:#b9bcc4}
 .scan{position:absolute;left:4%;right:4%;height:2px;top:6%;background:linear-gradient(90deg,transparent,var(--a1),transparent);box-shadow:0 0 14px var(--glow);opacity:0;pointer-events:none}
@@ -311,7 +311,7 @@ h3{font-size:20px;letter-spacing:-.01em;line-height:1.3}
 .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#0e0f12}
 .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16)}
 .screen{aspect-ratio:16/10;background:#0a0a0c}
-.screen video{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.screen video,.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .vc figcaption{padding:18px 4px 0;font-size:17px;font-weight:600}
 .vc figcaption span{display:block;font-weight:300;font-size:16px;color:var(--muted);margin-top:2px}
 .swipe{display:none;text-align:center;color:var(--muted);font-size:15px}
@@ -700,6 +700,7 @@ html.intro-on body{overflow:hidden}
 .btn.ghost:hover{background:rgba(255,106,0,.14);box-shadow:inset 0 0 0 1.5px #ff7a1a,0 0 18px -6px rgba(255,106,0,.7)}
 .field select{width:100%;appearance:none;-webkit-appearance:none;background:#0d0e11 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ff7a1a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center/12px;border:1px solid #2a2c32;border-radius:12px;color:#fff;font:400 16px/1.2 'Sora',sans-serif;padding:14px 40px 14px 16px;min-height:50px}
 .field select:focus{outline:none;border-color:#ff7a1a;box-shadow:0 0 0 3px rgba(255,106,0,.18)}
+.master{display:flex;align-items:center;gap:36px;margin-top:18px;padding:26px 30px}.master h3{font-size:21px;font-weight:600;white-space:nowrap}.master p{flex:1;margin:0;color:var(--muted);font-size:16px}.master .tlink{white-space:nowrap}@media (max-width:860px){.master{display:block;max-width:460px;margin:16px auto 0;padding:26px 22px}.master p{margin:6px 0 10px}.master .tlink{padding-left:0}}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
 .plan{padding:34px 30px 32px;position:relative}
 .plan h3{font-size:21px;font-weight:600}
@@ -821,34 +822,15 @@ html.intro-on body{overflow:hidden}
               <radialGradient id="mesh1" cx=".2" cy=".1" r=".95"><stop offset="0" style="stop-color:var(--a1);stop-opacity:.95"/><stop offset=".55" style="stop-color:var(--a2);stop-opacity:.55"/><stop offset="1" stop-color="#141518"/></radialGradient>
             </defs>
             <g class="real">
+              <clipPath id="hcd"><path d="M80 86H900V542a18 18 0 0 1-18 18H98a18 18 0 0 1-18-18z"/></clipPath><clipPath id="hcp"><rect x="930" y="152" width="198" height="428" rx="22"/></clipPath>
               <rect x="80" y="40" width="820" height="520" rx="18" fill="#0c0d10" stroke="rgba(255,255,255,.16)"/>
               <path d="M98 40h784a18 18 0 0 1 18 18v28H80V58a18 18 0 0 1 18-18z" fill="#121317"/>
               <circle cx="108" cy="63" r="5" fill="rgba(255,255,255,.22)"/><circle cx="128" cy="63" r="5" fill="rgba(255,255,255,.22)"/><circle cx="148" cy="63" r="5" fill="rgba(255,255,255,.22)"/>
               <rect x="200" y="52" width="440" height="22" rx="11" fill="rgba(255,255,255,.06)"/>
               <text class="stext" x="224" y="67">yourcompany.com</text>
-              <rect x="120" y="104" width="70" height="22" rx="6" fill="url(#gA)"/>
-              <text class="stext" x="560" y="119">Projects</text><text class="stext" x="628" y="119">Careers</text><text class="stext" x="692" y="119">About</text>
-              <rect x="770" y="102" width="90" height="26" rx="13" fill="url(#gA)"/>
-              <text class="ftext" x="120" y="190">Built right,</text>
-              <text class="ftext" x="120" y="228" style="fill:url(#gA)">on schedule.</text>
-              <rect x="120" y="248" width="270" height="8" rx="4" fill="rgba(255,255,255,.22)"/><rect x="120" y="263" width="210" height="8" rx="4" fill="rgba(255,255,255,.14)"/>
-              <rect x="120" y="282" width="120" height="30" rx="15" fill="url(#gA)"/>
-              <rect x="470" y="152" width="390" height="170" rx="12" fill="url(#mesh1)"/>
-              <path d="M490 322V262h44v-30h40v52h34v-70h46v88h40V230h50v92z" fill="rgba(5,5,6,.55)"/>
-              <path d="M760 222V188M716 188h104M760 188l-30 18" stroke="rgba(5,5,6,.65)" stroke-width="3" fill="none"/>
-              <rect x="120" y="370" width="240" height="100" rx="12" fill="#17181c"/><rect x="380" y="370" width="240" height="100" rx="12" fill="#17181c"/><rect x="640" y="370" width="220" height="100" rx="12" fill="#17181c"/>
-              <rect x="120" y="370" width="240" height="62" rx="12" fill="url(#mesh1)" opacity=".55"/><rect x="380" y="370" width="240" height="62" rx="12" fill="url(#mesh1)" opacity=".4"/><rect x="640" y="370" width="220" height="62" rx="12" fill="url(#mesh1)" opacity=".3"/>
-              <text class="stext" x="136" y="456" style="fill:#fff">Medical office</text><text class="stext" x="396" y="456" style="fill:#fff">Distribution center</text><text class="stext" x="656" y="456" style="fill:#fff">Multifamily</text>
-              <rect x="120" y="490" width="740" height="50" rx="12" fill="#121317" stroke="rgba(255,255,255,.08)"/>
-              <rect x="140" y="503" width="200" height="24" rx="7" fill="rgba(255,255,255,.06)"/><rect x="355" y="503" width="200" height="24" rx="7" fill="rgba(255,255,255,.06)"/>
-              <rect x="690" y="503" width="150" height="24" rx="12" fill="url(#gA)"/>
-              <rect x="940" y="140" width="180" height="450" rx="28" fill="#050506" stroke="rgba(255,255,255,.2)"/>
-              <rect x="950" y="150" width="160" height="430" rx="20" fill="#0c0d10"/>
-              <rect x="962" y="182" width="50" height="12" rx="4" fill="url(#gA)"/>
-              <text x="962" y="226" style="font:600 16px Sora,sans-serif;fill:#fff">Built right,</text><text x="962" y="246" style="font:600 16px Sora,sans-serif;fill:url(#gA)">on schedule.</text>
-              <rect x="962" y="266" width="136" height="90" rx="10" fill="url(#mesh1)"/>
-              <rect x="962" y="370" width="136" height="62" rx="10" fill="#17181c"/><rect x="962" y="442" width="136" height="62" rx="10" fill="#17181c"/>
-              <rect x="962" y="524" width="136" height="28" rx="14" fill="url(#gA)"/>
+              <image href="assets/work/hero-desktop.jpg" x="80" y="86" width="820" height="474" preserveAspectRatio="xMidYMid slice" clip-path="url(#hcd)"/>
+              <rect x="921" y="143" width="216" height="446" rx="30" fill="#050506" stroke="rgba(255,255,255,.24)"/>
+              <image href="assets/work/hero-phone.jpg" x="930" y="152" width="198" height="428" preserveAspectRatio="xMidYMid slice" clip-path="url(#hcp)"/>
             </g>
             <g class="blue">
               <rect x="0" y="0" width="1200" height="640" fill="url(#bpg)"/>
@@ -870,7 +852,7 @@ html.intro-on body{overflow:hidden}
               <rect class="draw" x="640" y="370" width="220" height="100" rx="10"/>
               <rect class="draw" x="120" y="490" width="740" height="50" rx="10"/>
               <rect class="draw" x="690" y="503" width="150" height="24" rx="12"/>
-              <rect class="draw frame" x="940" y="140" width="180" height="450" rx="28"/>
+              <rect class="draw frame" x="921" y="143" width="216" height="446" rx="30"/>
               <rect class="draw" x="962" y="182" width="50" height="12" rx="3"/>
               <rect class="draw" x="962" y="216" width="130" height="12" rx="6"/>
               <rect class="draw" x="962" y="266" width="136" height="90" rx="8"/>
@@ -932,17 +914,15 @@ html.intro-on body{overflow:hidden}
   <rect x="204" y="122" width="58" height="18" rx="5" fill="url(#gA)"/>
   <g style="font:500 12px Sora,sans-serif;fill:#c9ccd3"><text x="380" y="136">Projects</text><text x="444" y="136">Careers</text></g>
   <rect x="510" y="119" width="88" height="24" rx="12" fill="url(#gA)"/>
-  <rect x="204" y="162" width="392" height="230" rx="14" fill="url(#rmesh)"/>
-  <path d="M204 392V330h40v-34h36v58h30v-82h42v104h38V300h44v92h40V282h40v110z" fill="rgba(5,5,6,.5)"/>
-  <path d="M520 290V230M480 230h100M520 230l-26 16" stroke="rgba(5,5,6,.6)" stroke-width="3" fill="none"/>
+  <clipPath id="rc0"><rect x="204" y="162" width="392" height="230" rx="14"/></clipPath><image href="assets/work/reno-main.jpg" x="204" y="162" width="392" height="230" preserveAspectRatio="xMidYMid slice" clip-path="url(#rc0)"/>
   <text x="204" y="446" style="font:600 36px Sora,sans-serif;fill:#fff;letter-spacing:-1px">Trusted on</text>
   <text x="204" y="488" style="font:600 36px Sora,sans-serif;fill:url(#gA);letter-spacing:-1px">every job.</text>
   <rect x="204" y="508" width="300" height="9" rx="4.5" fill="rgba(255,255,255,.22)"/>
   <rect x="204" y="534" width="150" height="38" rx="19" fill="url(#gA)"/>
   <text x="279" y="558" text-anchor="middle" style="font:600 13px Sora,sans-serif;fill:#050506">Request a bid</text>
   <rect x="204" y="594" width="122" height="96" rx="12" fill="#17181c"/><rect x="339" y="594" width="122" height="96" rx="12" fill="#17181c"/><rect x="474" y="594" width="122" height="96" rx="12" fill="#17181c"/>
-  <rect x="204" y="594" width="122" height="56" rx="12" fill="url(#rmesh)" opacity=".6"/><rect x="339" y="594" width="122" height="56" rx="12" fill="url(#rmesh)" opacity=".45"/><rect x="474" y="594" width="122" height="56" rx="12" fill="url(#rmesh)" opacity=".3"/>
-  <g style="font:500 11px Sora,sans-serif;fill:#fff"><text x="214" y="674">Schools</text><text x="349" y="674">Healthcare</text><text x="484" y="674">Industrial</text></g>
+  <clipPath id="rc1"><path d="M204 650V606a12 12 0 0 1 12-12h98a12 12 0 0 1 12 12v44z"/></clipPath><image href="assets/work/reno-1.jpg" x="204" y="594" width="122" height="57" preserveAspectRatio="xMidYMid slice" clip-path="url(#rc1)"/><clipPath id="rc2"><path d="M339 650V606a12 12 0 0 1 12-12h98a12 12 0 0 1 12 12v44z"/></clipPath><image href="assets/work/reno-2.jpg" x="339" y="594" width="122" height="57" preserveAspectRatio="xMidYMid slice" clip-path="url(#rc2)"/><clipPath id="rc3"><path d="M474 650V606a12 12 0 0 1 12-12h98a12 12 0 0 1 12 12v44z"/></clipPath><image href="assets/work/reno-3.jpg" x="474" y="594" width="122" height="57" preserveAspectRatio="xMidYMid slice" clip-path="url(#rc3)"/>
+  <g style="font:500 11px Sora,sans-serif;fill:#fff"><text x="214" y="674">Steel</text><text x="349" y="674">Timber</text><text x="484" y="674">Concrete</text></g>
 </svg></div>
       <div class="sweep" aria-hidden="true"></div>
       <span class="tag a">After</span><span class="tag b">Before</span>
@@ -1024,13 +1004,24 @@ html.intro-on body{overflow:hidden}
     <div class="arrows"><button data-rail="-1" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 8H3M7 4L3 8l4 4"/></svg></button><button data-rail="1" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
   </div>
   <div class="rail set" tabindex="0" aria-label="Concept websites, scroll sideways">
-    <figure class="vc" role="group" aria-label="Concept website for a commercial general contractor"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="metadata" poster="assets/work/00-kestrel-ridge.jpg" aria-label="A clean, modern contractor site scrolling from hero to projects"><source src="assets/work/00-kestrel-ridge.mp4" type="video/mp4"></video></div></div></div></figure>
-    <figure class="vc" role="group" aria-label="Concept website for a concrete contractor"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="metadata" poster="assets/work/21-concrete-pour.jpg" aria-label="Concrete poured into a slab with the cursor"><source src="assets/work/21-concrete-pour.mp4" type="video/mp4"></video></div></div></div></figure>
-    <figure class="vc" role="group" aria-label="Concept website for a multifamily builder"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/17-xray-reveal.jpg" aria-label="Dragging across a finished building to reveal the framing behind it"><source src="assets/work/17-xray-reveal.mp4" type="video/mp4"></video></div></div></div></figure>
-    <figure class="vc" role="group" aria-label="Concept website for a design-build firm"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/05-editorial.jpg" aria-label="An editorial project index with photos appearing on hover"><source src="assets/work/05-editorial.mp4" type="video/mp4"></video></div></div></div></figure>
-    <figure class="vc" role="group" aria-label="Concept website for a framing contractor"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/27-frame-up.jpg" aria-label="An apartment building framing up in 3D as the page scrolls"><source src="assets/work/27-frame-up.mp4" type="video/mp4"></video></div></div></div></figure>
-    <figure class="vc" role="group" aria-label="Concept website for a bridge and civil contractor"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/23-night-shift.jpg" aria-label="A day and night switch that pulls a trailer-window shade"><source src="assets/work/23-night-shift.mp4" type="video/mp4"></video></div></div></div></figure>
-    <figure class="vc" role="group" aria-label="Concept website for a precast manufacturer"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/25-factory-line.jpg" aria-label="A wall panel moving down a production line"><source src="assets/work/25-factory-line.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a general contractor"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="metadata" poster="assets/work/43-site-hop.jpg" aria-label="A camera flying between construction sites, from bird's eye to ground level"><source src="assets/work/43-site-hop.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a custom home builder"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="metadata" poster="assets/work/29-ground-up.jpg" aria-label="A house building itself from empty lot to dusk as the page scrolls"><source src="assets/work/29-ground-up.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a excavation contractor"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/38-dig.jpg" aria-label="An excavator digging through soil, gravel and pipes as the page scrolls"><source src="assets/work/38-dig.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a painting and siding company"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/33-golden-hour.jpg" aria-label="Trying colors on a house while the sun moves from morning to porch lights"><source src="assets/work/33-golden-hour.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a steel fabricator"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/40-struck-arc.jpg" aria-label="A torch cutting through a steel plate"><source src="assets/work/40-struck-arc.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a garden designer"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/39-four-seasons.jpg" aria-label="A garden growing from bare soil through four seasons"><source src="assets/work/39-four-seasons.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a residential and commercial electrician"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/37-throw-the-breaker.jpg" aria-label="Throwing breakers to light up a snowy street"><source src="assets/work/37-throw-the-breaker.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a plumbing company"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/34-inside-the-wall.jpg" aria-label="Copper pipe forming a shower, a radiator and a house"><source src="assets/work/34-inside-the-wall.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a roofing company"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/36-dry-side.jpg" aria-label="Laying a slate roof across a house in a storm until it is dry inside"><source src="assets/work/36-dry-side.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a glass company"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/41-clear-view.jpg" aria-label="Glass panes closing into a finished window"><source src="assets/work/41-clear-view.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a pool builder"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/32-deep-end.jpg" aria-label="The page dropping below the waterline of a pool"><source src="assets/work/32-deep-end.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a commercial builder"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/35-press-to-build.jpg" aria-label="A timber and brick building assembling itself on an empty site"><source src="assets/work/35-press-to-build.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a paving contractor"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/31-long-curve.jpg" aria-label="A roller paving a curve and a stripe following it down the page"><source src="assets/work/31-long-curve.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a masonry contractor"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/work/30-notched.jpg" aria-label="Stone and brick fitted into notched page edges"><source src="assets/work/30-notched.mp4" type="video/mp4"></video></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a custom home builder"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="assets/work/timber-site.jpg" width="1120" height="700" alt="A custom home site with a timber entry" loading="lazy"></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a siding company"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="assets/work/siding-site.jpg" width="1120" height="700" alt="A bright siding and roofing site under a blue sky" loading="lazy"></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a plumbing company"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="assets/work/plumb-site.jpg" width="1120" height="700" alt="A clean plumbing site with a red valve on a white wall" loading="lazy"></div></div></div></figure>
+    <figure class="vc" role="group" aria-label="Concept website for a roofing company"><div class="tilt"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img src="assets/work/tile-site.jpg" width="1120" height="700" alt="A warm tile roofing site" loading="lazy"></div></div></div></figure>
   </div>
   </section>
 
@@ -1069,7 +1060,7 @@ html.intro-on body{overflow:hidden}
   <div class="wrap">
     <div class="head rv">
       <h2 id="more-h">Get seen.</h2>
-      <p class="lead">A brand people remember, a listing they trust and a top spot when they search.</p>
+      <p class="lead">A brand people remember, a listing they trust and a stronger showing when they search.</p>
     </div>
     <div class="more set">
       <article class="card brand rv">
@@ -1108,9 +1099,9 @@ html.intro-on body{overflow:hidden}
       </article>
       <article class="card seo rv" style="--d:100ms">
         <div class="serp" aria-hidden="true"><div class="r r1"><i></i><b></b><b></b></div><div class="r r2"><i></i><b></b><b></b></div><div class="r r3 you"><i></i><b></b><b></b></div></div>
-        <h3>Search growth</h3><p>Ongoing SEO and AI search that moves you up the results.</p>
+        <h3>Search growth</h3><p>Ongoing SEO and AI search work, month after month.</p>
       </article>
-      <article class="card sm rv"><svg class="gsvg" viewBox="0 0 96 56" aria-hidden="true"><path class="w" d="M16 54S2 38 2 26a14 14 0 0 1 28 0c0 12-14 28-14 28z"/><circle class="l" cx="16" cy="26" r="5"/><path class="star" style="--d:0.30s" transform="translate(40 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><path class="star" style="--d:0.48s" transform="translate(51 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><path class="star" style="--d:0.66s" transform="translate(62 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><path class="star" style="--d:0.84s" transform="translate(73 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><path class="star" style="--d:1.02s" transform="translate(84 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><g class="rev"><rect x="40" y="24" width="54" height="22" rx="6"/><path d="M47 31h30M47 38h20"/></g></svg><div><h3>Google profile cleanup</h3><p>Photos, hours and reviews fixed so customers trust what they see.</p></div></article>
+      <article class="card sm rv"><svg class="gsvg" viewBox="0 0 96 56" aria-hidden="true"><path class="w" d="M16 54S2 38 2 26a14 14 0 0 1 28 0c0 12-14 28-14 28z"/><circle class="l" cx="16" cy="26" r="5"/><path class="star" style="--d:0.30s" transform="translate(40 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><path class="star" style="--d:0.48s" transform="translate(51 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><path class="star" style="--d:0.66s" transform="translate(62 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><path class="star" style="--d:0.84s" transform="translate(73 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><path class="star" style="--d:1.02s" transform="translate(84 6)" d="M5 0l1.5 3 3.4.5-2.5 2.3.6 3.3L5 7.5 2 9.1l.6-3.3L.1 3.5l3.4-.5z"/><g class="rev"><rect x="40" y="24" width="54" height="22" rx="6"/><path d="M47 31h30M47 38h20"/></g></svg><div><h3>Google profile cleanup</h3><p>Correct hours, current photos and clear services.</p></div></article>
       <article class="card sm rv" style="--d:100ms"><svg class="esvg" viewBox="0 0 96 56" aria-hidden="true"><rect class="w" x="54" y="8" width="38" height="18" rx="4"/><rect class="w" x="54" y="32" width="38" height="18" rx="4"/><path class="l" d="M58 13h12M58 37h12"/><g class="msg m1"><rect x="4" y="10" width="26" height="16" rx="3"/><path d="M4 12l13 8 13-8"/></g><g class="msg m2"><rect x="4" y="30" width="26" height="16" rx="3"/><path d="M4 32l13 8 13-8"/></g></svg><div><h3>Email setup and organizing</h3><p>Look professional in every inbox, with no lead lost.</p></div></article>
     </div>
     <div class="ways-cta rv"><a class="btn ghost" href="#contact" data-need="brand search profile email">Request a quote</a></div>
@@ -1166,6 +1157,7 @@ html.intro-on body{overflow:hidden}
       <article class="card plan best rv" style="--d:120ms"><h3>Framework</h3><p class="sub">Room to show everything you do.</p><p class="amt">$2,000</p><ul><li>Seven to fifteen pages</li><li>A page for each key project</li><li>Hiring page and job applications</li><li>Opening animation</li></ul></article>
       <article class="card plan rv" style="--d:240ms"><h3>Signature</h3><p class="sub">A one-of-a-kind website.</p><p class="amt">$3,000</p><ul><li>Everything in Framework</li><li>Custom animation throughout</li><li>An interactive centerpiece built around your trade</li></ul></article>
     </div>
+    <article class="card master rv"><h3>Master Plan</h3><p>Fully custom, designed from a blank sheet.</p><a class="tlink" href="#contact">Get a custom quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></article>
     <p class="care rv"><b>$100/mo care plan (paid annually).</b> Hosting, security, support, your changes and a design refresh every year.</p>
   </div>
 </section>
@@ -1434,8 +1426,7 @@ html.intro-on body{overflow:hidden}
   // videos play only while visible
   const vids = $$('video[data-auto]');
   const warm = v => { if (v.preload === 'none') v.preload = 'auto'; };
-  if (!RM && HOVER) vids.forEach(v => { const c = v.closest('.vc'); c.addEventListener('mouseenter', () => { warm(v); const pr = v.play(); if (pr) pr.catch(() => {}); }); c.addEventListener('mouseleave', () => v.pause()); });
-  else if (!RM && io) { const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { warm(v); const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); }), { threshold: .4 }); vids.forEach(v => vo.observe(v)); }
+  if (!RM && io) { const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { warm(v); const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); }), { threshold: .4 }); vids.forEach(v => vo.observe(v)); }
 
   // work rail arrows
   const rail = $('.rail');
