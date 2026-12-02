@@ -9,6 +9,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Redesign assets (home, about, recruiting, candidates): same year-long cache.
+# site.css and site.js are linked with a ?v= version; bump it when either file changes.
+[[headers]]
+  for = "/assets/hb/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Internal notes live in the repo root, which is the publish folder, so they would be public.
 # Serve a 404 for them. (Netlify splats only work at the end of a path, so list each file.)
 [[redirects]]
