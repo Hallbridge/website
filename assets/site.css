@@ -1000,3 +1000,41 @@ p, li, figcaption, dd, blockquote { text-wrap: pretty; }
 
     /* single header link (Hallbridge Digital) and its one-line mobile entry */
     .mm-solo summary::after { content: none; }
+
+/* ===== Hybrid 12/2026: bold logo lockups, line icons, Higgsfield photos ===== */
+.brand .mono.lockup { width: auto; height: 52px; }
+nav.scrolled .brand .mono.lockup { width: auto; height: 44px; }
+.foot-brand img.stack { width: 220px; height: auto; }
+@media (max-width: 760px) { .brand .mono.lockup, nav.scrolled .brand .mono.lockup { height: 46px; } }
+.ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
+/* page heroes with one image on the right */
+.page-hero.has-media .inner { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 28vw, 380px); column-gap: clamp(40px, 6vw, 90px); align-items: center; }
+.page-hero.has-media .inner > :not(.ph-media) { grid-column: 1; }
+.page-hero.has-media .ph-media { grid-column: 2; grid-row: 1 / span 6; position: relative; overflow: hidden; border: 1px solid rgba(198,127,71,.22); }
+.ph-media img, .ph-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph-tall { aspect-ratio: 4 / 5; }
+.ph-media img { filter: saturate(.85) contrast(1.04); }
+.page-hero.has-media .inner:has(.ph-wide) { grid-template-columns: minmax(0, 1fr) clamp(300px, 36vw, 500px); }
+.ph-wide { aspect-ratio: 16 / 9; }
+@media (max-width: 860px) {
+  .page-hero.has-media .inner, .page-hero.has-media .inner:has(.ph-wide) { grid-template-columns: 1fr; }
+  .page-hero.has-media .ph-media { grid-column: 1; grid-row: auto; margin-top: 36px; }
+  .ph-tall { aspect-ratio: 4 / 3; }
+  .ph-tall img { object-position: 50% 30%; }
+}
+/* BRIDGE value icons */
+.value-ico { position: absolute; top: 44px; right: 40px; width: 30px; height: 30px; stroke-width: 1.3; color: var(--charcoal); opacity: .75; }
+@media (max-width: 600px) { .value-ico { top: 34px; right: 26px; } }
+/* recruiting: model cards and process dots */
+.model-ico { width: 32px; height: 32px; stroke-width: 1.3; color: var(--copper); margin-bottom: 6px; }
+.step-dot .ico { width: 24px; height: 24px; stroke-width: 1.4; }
+@media (max-width: 960px) { .span-steps .step-dot .ico { width: 20px; height: 20px; } }
+/* candidates: step icons and resume review */
+.steps3 .n .ico { width: 34px; height: 34px; stroke-width: 1.3; }
+.rr-ico { width: 34px; height: 34px; stroke-width: 1.3; color: var(--copper); margin-bottom: 20px; }
+/* dark CTA band over a photo */
+.photo-band { position: relative; overflow: hidden; padding-top: clamp(110px, 14vw, 190px); padding-bottom: clamp(110px, 14vw, 190px); }
+.photo-band .pb-bg { position: absolute; inset: 0; }
+.photo-band .pb-bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(1.05) brightness(.9) sepia(.1); }
+.photo-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,16,12,.9) 0%, rgba(21,16,12,.6) 55%, rgba(21,16,12,.35) 100%); }
+.photo-band .inner { position: relative; z-index: 1; }

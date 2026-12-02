@@ -892,7 +892,26 @@
       .reveal-img { clip-path: none; }
       .hero h1 .line span { transform: none; }
     }
-  </style>
+  
+    /* hybrid: matching top panels on the two division cards (drawn org chart / neon sign) */
+    .cs .pillar { overflow: hidden; }
+    .pillar-top { position: relative; margin: calc(-1 * clamp(30px, 3.2vw, 52px)) calc(-1 * clamp(30px, 3.2vw, 52px)) 30px; aspect-ratio: 16 / 8; display: grid; place-items: center; overflow: hidden; }
+    .pillar-draw { background: #1b1510; background-image: linear-gradient(rgba(198,127,71,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(198,127,71,.07) 1px, transparent 1px); background-size: 28px 28px; border-bottom: 1px solid rgba(198,127,71,.18); }
+    .pillar-draw .pillar-art { width: clamp(110px, 11vw, 160px); }
+    .neon-media { background: #07080c; }
+    .neon-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+    .cs .pillar::before { z-index: 2; }
+    .ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .ico.service-icon { width: 40px; height: 40px; stroke-width: 1.15; }
+    .roles-cols h3 { display: flex; align-items: center; gap: 12px; }
+    .roles-cols h3 .ico { width: 26px; height: 26px; stroke-width: 1.4; }
+    .cand-list li::before { display: none; }
+    .cand-list li .ico { width: 22px; height: 22px; margin-top: 2px; color: var(--copper-light); }
+    .brand .mono.lockup { width: auto; height: 52px; }
+    nav.scrolled .brand .mono.lockup { width: auto; height: 44px; }
+    .foot-brand img.stack { width: 220px; height: auto; }
+    @media (max-width: 760px) { .brand .mono.lockup, nav.scrolled .brand .mono.lockup { height: 46px; } .pillar-top { aspect-ratio: 16 / 9; } .neon-media video { object-position: 50% 45%; } }
+</style>
 <script>(function(){var r=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('bm');if(sessionStorage.getItem('hb-intro')!=='1'||/[?&]intro\b/.test(location.search))r.classList.add('intro-on')}catch(e){}
 // Safety net: if assets/bridge.js has not run within 5s, show the bridge finished.
 setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();</script>
@@ -966,8 +985,8 @@ setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();
   <!-- NAV -->
   <nav id="nav" aria-label="Main navigation">
     <a href="#top" class="brand" aria-label="The Hallbridge Company home">
-      <img class="mono on-dark" src="assets/monogram-footer.svg" alt="Hallbridge" width="46" height="46">
-      <img class="mono on-light" src="assets/monogram.svg" alt="Hallbridge" width="46" height="46">
+      <img class="mono lockup on-dark" src="/assets/hy/logo-h-dark.svg" alt="The Hallbridge Company" width="233" height="52">
+      <img class="mono lockup on-light" src="/assets/hy/logo-h-light.svg" alt="" width="233" height="52">
     </a>
     <ul class="nav-links">
       <li class="dd"><a class="dd-btn" href="/recruiting/" aria-expanded="false">For Companies<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><div class="dd-menu"><div class="dd-panel"><p class="dd-lead">Recruiting and executive search</p><a href="/recruiting/#executive-search"><b>Executive Search<svg class="dd-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>Leadership for the people who run the business</small></a><a href="/recruiting/#contingency"><b>Contingency Recruiting<svg class="dd-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>No upfront cost, pay only when we place</small></a><a href="/recruiting/#retained"><b>Retained Search<svg class="dd-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>Dedicated focus for critical hires</small></a><a href="/#roles"><b>Positions We Fill<svg class="dd-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>From the field to the executive suite</small></a><a href="/recruiting/#markets"><b>Industries We Serve<svg class="dd-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>High-rise, multifamily, student housing</small></a><a href="/recruiting/#market-intelligence"><b>Market Intelligence<svg class="dd-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><small>Pay benchmarks and talent mapping</small></a></div></div></li>
@@ -1049,15 +1068,17 @@ setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();
       </div>
       <div class="cs-grid">
         <div class="pillar dark reveal">
+          <div class="pillar-top pillar-draw" aria-hidden="true"><svg class="pillar-art" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="16" r="9"/><path d="M60 25V46M22 46H98M22 46V66M60 46V66M98 46V66"/><circle cx="22" cy="76" r="9"/><circle cx="60" cy="76" r="9" fill="currentColor"/><circle cx="98" cy="76" r="9"/><path d="M55.5 76l3.2 3.2 6-6.4" stroke="#15100C" stroke-width="1.8"/></svg></div>
           <div class="pillar-head"><div><div class="pillar-num">01</div>
-          <h3>Hire <em>better</em></h3></div><svg class="pillar-art" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="16" r="9"/><path d="M60 25V46M22 46H98M22 46V66M60 46V66M98 46V66"/><circle cx="22" cy="76" r="9"/><circle cx="60" cy="76" r="9" fill="currentColor"/><circle cx="98" cy="76" r="9"/><path d="M55.5 76l3.2 3.2 6-6.4" stroke="#15100C" stroke-width="1.8"/></svg></div>
-          <p>Construction recruiting and executive search, from field leadership to the C-suite.</p>
+          <h3>Hire <em>better</em></h3></div></div>
+          <p>Construction recruiting and executive search, from field leadership to the&nbsp;C-suite.</p>
           <ul><li>PMs, superintendents and estimators</li><li>Preconstruction and executive search</li><li>Talent mapping and comp research</li></ul>
           <a class="pillar-link" href="/recruiting/">Recruiting services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
         </div>
-        <div class="pillar reveal" id="look-better">
+        <div class="pillar pillar-neon reveal" id="look-better">
+          <div class="pillar-top neon-media" aria-hidden="true"><video id="neonVid" muted playsinline preload="none" poster="/assets/hy/neon-last-960.webp" data-desk-poster="/assets/hy/neon-last.webp" data-src="/assets/hy/neon-1280.mp4" data-phone-src="/assets/hy/neon-960.mp4" data-phone-poster="/assets/hy/neon-last-960.webp"></video></div>
           <div class="pillar-head"><div><div class="pillar-num">02</div>
-          <h3>Look <em>better</em></h3></div><span class="pillar-logo" role="img" aria-label="Hallbridge Digital"><svg viewBox="20 57 360 360" aria-hidden="true"><defs><linearGradient id="pl-vert" x1="0" y1="35" x2="0" y2="365" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffa04a"/><stop offset=".5" stop-color="#ff6a00"/><stop offset="1" stop-color="#b83a00"/></linearGradient></defs><g fill="none" stroke="url(#pl-vert)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><line x1="40" y1="242" x2="127" y2="242"/><line x1="149" y1="242" x2="251" y2="242"/><line x1="273" y1="242" x2="360" y2="242"/><line x1="127" y1="132" x2="56" y2="242"/><line x1="149" y1="132" x2="219" y2="242"/><line x1="127" y1="160" x2="95" y2="242"/><line x1="149" y1="160" x2="181" y2="242"/><line x1="251" y1="132" x2="181" y2="242"/><line x1="273" y1="132" x2="344" y2="242"/><line x1="251" y1="160" x2="219" y2="242"/><line x1="273" y1="160" x2="305" y2="242"/><rect x="127" y="114" width="22" height="246"/><rect x="251" y="114" width="22" height="246"/></g></svg><span class="pl-word"><b>HALLBRIDGE</b><span><i></i>DIGITAL<i></i></span></span></span></div>
+          <h3>Look <em>better</em></h3></div></div>
           <p>Branding and websites that show what you have built, to owners, developers and the people you want to hire.</p>
           <ul><li>Branding and logo refreshes</li><li>Websites and redesigns</li><li>Project portfolios and careers pages</li><li>Search and Google profile</li></ul>
           <a class="pillar-link" href="/digital/">Hallbridge Digital <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
@@ -1080,21 +1101,21 @@ setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();
       <div class="services-grid">
         <div class="service reveal">
           <div class="service-num">01</div>
-          <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="21" cy="21" r="13"/><path d="m31 31 11 11M15 21h12M21 15v12"/></svg>
+          <svg class="ico service-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-search"/></svg>
           <h3>Contingency Recruiting</h3>
           <p>No upfront cost. You pay only when we place. Full access to our network with zero financial risk.</p>
           <ul><li>No retainer</li><li>Vetted candidates in days, not weeks</li><li>Ideal for PM, APM and field roles</li></ul>
         </div>
         <div class="service reveal">
           <div class="service-num">02</div>
-          <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 42V18l16-12 16 12v24"/><path d="M18 42V28h12v14M4 42h40"/></svg>
+          <svg class="ico service-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-shield"/></svg>
           <h3>Retained Search</h3>
           <p>For critical leadership hires that demand dedicated focus. Exclusivity, priority access and our full commitment until the seat is filled.</p>
           <ul><li>Executive and VP level</li><li>Confidential replacements</li><li>Market-wide talent mapping</li></ul>
         </div>
         <div class="service reveal">
           <div class="service-num">03</div>
-          <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 40h36M10 40V28m9 12V20m9 20V24m9 16V10"/></svg>
+          <svg class="ico service-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-chart"/></svg>
           <h3>Market Intelligence</h3>
           <p>Compensation benchmarking, talent mapping and candidate availability for your market, so you know exactly where you stand before you move.</p>
           <ul><li>Salary and bonus benchmarks</li><li>Competitor org mapping</li><li>New-market entry planning</li></ul>
@@ -1119,12 +1140,12 @@ setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();
       <p class="body reveal">Experienced professionals across every phase of construction, for commercial, residential, industrial and civil builders nationwide.</p>
       <div class="roles-cols">
         <div class="reveal">
-          <h3>Field Leadership</h3>
+          <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-hardhat"/></svg>Field Leadership</h3>
           <ul><li>Superintendent</li><li>Field Operations Manager</li><li>Project Manager</li><li>Project Engineer</li><li>Assistant Field Staff</li></ul>
         </div>
         <div class="reveal">
-          <h3>Office &amp; Executive</h3>
-          <ul><li>Vice President</li><li>Director / Project Executive</li><li>Preconstruction Manager</li><li>Estimator</li><li>Civil Engineer</li></ul>
+          <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-blueprint"/></svg>Office &amp; Executive</h3>
+          <ul><li>Vice President</li><li>Director / Project&nbsp;Executive</li><li>Preconstruction Manager</li><li>Estimator</li><li>Civil Engineer</li></ul>
         </div>
       </div>
       <p class="roles-note reveal">Need something else? <a href="#contact">Tell us the seat.</a></p>
@@ -1281,16 +1302,16 @@ setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();
   <!-- CANDIDATES -->
   <section class="candidates dark" id="candidates">
     <div class="cand-media">
-      <img class="reveal-img" src="assets/img/exec-rooftop-1600.webp" srcset="assets/img/exec-rooftop-800.webp 800w, assets/img/exec-rooftop-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 55vw" alt="Construction executive on a rooftop looking out over the city skyline at dusk" loading="lazy" decoding="async" width="1600" height="1067">
+      <img class="reveal-img" src="/assets/hy/role-sup-1280.webp" srcset="/assets/hy/role-sup-640.webp 640w, /assets/hy/role-sup-1280.webp 1152w" sizes="(max-width: 960px) 100vw, 50vw" alt="Superintendent in a safety vest on a rooftop deck at dawn, looking over a city of cranes" loading="lazy" decoding="async" width="1152" height="1536">
     </div>
     <div class="cand-body">
       <p class="eyebrow reveal">For Candidates</p>
       <h2 class="title reveal">Looking for your<br><em>next build?</em></h2>
       <p class="body reveal">Hallbridge works for hiring companies, so we never charge candidates or post open roles. If you're an experienced builder open to the right move, we should already know your name.</p>
       <ul class="cand-list reveal">
-        <li>Confidential. Your current employer never hears from us.</li>
-        <li>Straight answers on compensation, culture and the project pipeline.</li>
-        <li>An advocate through offers, negotiation and your first day.</li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-shield"/></svg><span>Confidential. Your current employer never hears from us.</span></li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-chart"/></svg><span>Straight answers on compensation, culture and the project pipeline.</span></li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-handshake"/></svg><span>An advocate through offers, negotiation and your first day.</span></li>
       </ul>
       <a href="/candidates/#submit" class="btn btn-copper reveal">Submit Your Resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </div>
@@ -1298,7 +1319,7 @@ setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();
 
   <!-- CONTACT -->
   <section class="contact" id="contact">
-    <div class="bg"><img src="assets/img/cranes-blue-hour-1600.webp" srcset="assets/img/cranes-blue-hour-800.webp 800w, assets/img/cranes-blue-hour-1600.webp 1600w" sizes="100vw" alt="Tower cranes over a city jobsite at dusk" loading="lazy" decoding="async" width="1600" height="1068"></div>
+    <div class="bg"><picture><source media="(max-width: 700px)" srcset="/assets/hy/contact-skyline-phone-900.webp"><img src="/assets/hy/contact-skyline-2000.webp" srcset="/assets/hy/contact-skyline-1200.webp 1200w, /assets/hy/contact-skyline-2000.webp 2000w" sizes="100vw" alt="City skyline with tower cranes and a river bridge at sunset" loading="lazy" decoding="async" width="2000" height="1000"></picture></div>
     <div class="contact-inner">
       <p class="eyebrow reveal">Get In Touch</p>
       <h2 class="reveal">Ready to find your<br><em>next key hire?</em></h2>
@@ -1318,8 +1339,7 @@ setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();
       <div class="bridge-rule foot-rule" aria-hidden="true"><svg viewBox="0 0 1100 56" focusable="false"><path class="dk" d="M0 50H1100"/><path class="tk" d="M4 0V56M1096 0V56"/><path class="hg" d="M59 12V50M113.6 19.2V50M168.2 25.5V50M222.8 30.9V50M277.4 35.5V50M332 39.3V50M386.6 42.2V50M441.2 44.3V50M495.8 45.6V50M550.4 46V50M605 45.6V50M659.6 44.3V50M714.2 42.2V50M768.8 39.3V50M823.4 35.5V50M878 30.8V50M932.6 25.4V50M987.2 19.1V50"/><path class="cv" pathLength="1" d="M4 4Q550 88 1096 4"/></svg></div>
       <div class="foot-top">
         <div class="foot-brand">
-          <img class="mono" src="/assets/monogram-footer.svg" alt="Hallbridge bridge monogram" width="64" height="64">
-          <img class="word" src="/assets/thc-wordmark-on-dark.png" alt="The Hallbridge Company" width="320" height="95">
+          <img class="stack" src="/assets/hy/logo-stack-dark.svg" alt="The Hallbridge Company" width="240" height="195" loading="lazy">
           <p class="foot-connect"><a href="mailto:info@hallbridge.co">info@hallbridge.co</a><br><a href="tel:+18138500583">(813) 850-0583</a></p>
           <a class="li-btn" href="https://www.linkedin.com/company/thehallbridgecompany" target="_blank" rel="noopener" aria-label="The Hallbridge Company on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11z"/></svg></a>
         </div>
@@ -1602,5 +1622,18 @@ setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();
   if (stay) stay.addEventListener('click', function (e) { e.preventDefault(); close(); var t = document.getElementById('contact'); if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); });
 })();
 </script>
+
+  <script>
+    (function () {
+      var v = document.getElementById('neonVid'); if (!v) return;
+      var phone = window.matchMedia('(max-width: 900px)').matches;
+      if (!phone) v.poster = v.dataset.deskPoster;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io.disconnect();
+        v.poster = phone ? '/assets/hy/neon-first-960.webp' : '/assets/hy/neon-first.webp';
+        v.src = phone ? v.dataset.phoneSrc : v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }); }, { threshold: 0.45 });
+      io.observe(v);
+    })();
+  </script>
 </body>
 </html>
