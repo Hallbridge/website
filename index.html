@@ -909,6 +909,8 @@
     .cand-list li .ico { width: 22px; height: 22px; margin-top: 2px; color: var(--copper-light); }
     .brand .mono.lockup { width: auto; height: 52px; }
     nav.scrolled .brand .mono.lockup { width: auto; height: 44px; }
+    /* over the hero only the bridge mark shows; the full lockup fades in with the solid bar (no double name on the first screen) */
+    .brand .mono.lockup.on-light { max-width: none; }
     .foot-brand img.stack { width: 220px; height: auto; }
     @media (max-width: 760px) { .brand .mono.lockup, nav.scrolled .brand .mono.lockup { height: 46px; } .pillar-top { aspect-ratio: 16 / 9; } .neon-media video { object-position: 50% 45%; } }
 </style>
@@ -985,7 +987,7 @@ setTimeout(function(){if(!window.__hbBridge)r.classList.remove('bm')},5000)})();
   <!-- NAV -->
   <nav id="nav" aria-label="Main navigation">
     <a href="#top" class="brand" aria-label="The Hallbridge Company home">
-      <img class="mono lockup on-dark" src="/assets/hy/logo-h-dark.svg" alt="The Hallbridge Company" width="233" height="52">
+      <img class="mono lockup on-dark" src="/assets/hy/logo-mark-dark.svg" alt="The Hallbridge Company" width="66" height="52">
       <img class="mono lockup on-light" src="/assets/hy/logo-h-light.svg" alt="" width="233" height="52">
     </a>
     <ul class="nav-links">
