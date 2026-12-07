@@ -56,3 +56,8 @@ Home (/) replaced by the photo-real scroll flyover (built in lab 101-hallbridge-
 Saved: previous live tree ~/Developer/_backups/hallbridge-site-LIVE-113b6ae-20261206-before-flyover.tgz, git tag live-113b6ae-before-flyover,
 old home ~/Developer/_backups/hallbridge-home-hybrid-113b6ae-20261206.html, every flyover version ~/Developer/_backups/lab101-flyover-FINAL-20261206-stills-and-all-versions.tgz.
 Rollback: revert this commit (or redeploy 113b6ae).
+
+## 2026-12-06 (later): flyover v6
+Loading fix (stop photos load first; picture always matches the card on slow connections). Pour, handshake, crane, opening aerial,
+tower approach, office (+ close-up) redone as real photos; steel-site trees fixed; all hard hats plain. Lab build c02a67f9e7.
+Previous version: commit 4ea0703. Old stills kept in lab 101 hf-real5/old/.

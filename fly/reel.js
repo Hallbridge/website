@@ -1,7 +1,7 @@
 /* Hallbridge flyover, footage mode: the Higgsfield clips as one scroll-scrubbed frame sequence on a 2D canvas.
    Frames come from tools/frames.py (the frames manifest). The page logic (cards, dots, pace) is shared with the 3D scene through window.__page. */
 (function () {
-const BUILD = 'f6aa2a564e'; const root = document.documentElement, page = window.__page;
+const BUILD = 'c02a67f9e7'; const root = document.documentElement, page = window.__page;
 if (!page || window.__build !== BUILD) { window.__stale && window.__stale(); return; }
 const { clamp, END } = page, cv = document.getElementById('reel'), stage = cv.parentNode, ctx = cv.getContext('2d', { alpha: false });
 const toStills = () => { dead = true; window.__toStills && window.__toStills(); };
@@ -27,19 +27,19 @@ function place() { if (!M) return; const w = stage.clientWidth, h = stage.client
 /* ---- loading: what is just ahead first, then the stops, then a thin pass over the whole flight ---- */
 const ok = i => i >= 0 && i < N && has[i] && !blobs[i] && !pend.has(i) && (fails[i] || 0) < 2;
 /* before the first scroll only the opening second of the flight is fetched */
-function nextFetch() { const f = Math.round(disp); if (fly && ok(fly.f)) return fly.f; if (!started) { if (scrollY > 8 || fly) started = true; else { for (let k = 0; k <= 20; k++) if (ok(k)) return k; return -1; } } for (let k = 0; k <= 56; k++) if (ok(f + dir * k)) return f + dir * k; for (let k = 1; k <= 16; k++) if (ok(f - dir * k)) return f - dir * k; for (const s of M.stops) if (ok(s)) return s; for (let i = 0; i < N; i += 8) if (ok(i)) return i; return -1; }
-function pump() { if (dead) return; while (active < 6) { const i = nextFetch(); if (i < 0) break; const s = set; pend.add(i); active++;
+function nextFetch() { const f = Math.round(disp); if (fly && ok(fly.f)) return fly.f; if (!started) { if (scrollY > 8 || fly) started = true; else { for (let k = 0; k <= 20; k++) if (ok(k)) return k; for (const s of M.stops) if (ok(s)) return s; return -1; } } for (const s of M.stops) if (ok(s)) return s; for (let k = 0; k <= 56; k++) if (ok(f + dir * k)) return f + dir * k; for (let k = 1; k <= 16; k++) if (ok(f - dir * k)) return f - dir * k; for (let i = 0; i < N; i += 4) if (ok(i)) return i; for (let i = 0; i < N; i++) if (ok(i)) return i; return -1; }
+function pump() { if (dead) return; while (active < (set === 'm' ? 6 : 10)) { const i = nextFetch(); if (i < 0) break; const s = set; pend.add(i); active++;
     fetch(url(i)).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { if (s === set) blobs[i] = b; }, () => { if (s === set) fails[i] = (fails[i] || 0) + 1; }).then(() => { active--; if (s === set) pend.delete(i); pump(); decode(); }); } }
 const toBitmap = b => window.createImageBitmap ? createImageBitmap(b) : new Promise((res, rej) => { const im = new Image(), u = URL.createObjectURL(b); im.onload = () => { URL.revokeObjectURL(u); res(im); }; im.onerror = rej; im.src = u; });
-function decode() { if (dead) return; const f = Math.round(disp), cap = set === 'm' ? 64 : 44, want = []; if (fly) want.push(fly.f); for (let k = 0; k <= 18; k++) want.push(f + dir * k); for (let k = 1; k <= 8; k++) want.push(f - dir * k);
+function decode() { if (dead) return; const f = Math.round(disp), cap = set === 'm' ? 64 : 44, want = []; if (fly) want.push(fly.f); for (let k = 0; k <= 18; k++) want.push(f + dir * k); for (let k = 1; k <= 8; k++) want.push(f - dir * k); want.push(...M.stops);
   for (const i of want) { if (dec.size >= 4) break; if (i < 0 || i >= N || !blobs[i] || bmps.has(i) || dec.has(i)) continue; const s = set; dec.add(i); toBitmap(blobs[i]).then(b => { if (s === set) bmps.set(i, b); else b.close && b.close(); }, () => { if (s === set) { blobs[i] = null; fails[i] = (fails[i] || 0) + 1; } }).then(() => { dec.delete(i); lastKey = ''; decode(); }); }
-  if (bmps.size > cap) { const far = [...bmps.keys()].filter(i => !(fly && i === fly.f)).sort((a, b) => Math.abs(b - f) - Math.abs(a - f)); for (let k = 0; k < bmps.size - cap; k++) { const b = bmps.get(far[k]); b && b.close && b.close(); bmps.delete(far[k]); } } }
+  if (bmps.size > cap) { const far = [...bmps.keys()].filter(i => !(fly && i === fly.f) && !M.stops.includes(i)).sort((a, b) => Math.abs(b - f) - Math.abs(a - f)); for (let k = 0; k < bmps.size - cap; k++) { const b = bmps.get(far[k]); b && b.close && b.close(); bmps.delete(far[k]); } } }
 /* ---- drawing: blend the two nearest decoded frames, so slow scrolling glides and clip joins dissolve ---- */
 function near(f) { let lo = -1, hi = -1; for (let i = Math.floor(f); i >= 0; i--) if (bmps.has(i)) { lo = i; break; } for (let i = Math.floor(f) + 1; i < N; i++) if (bmps.has(i)) { hi = i; break; } return [lo, hi]; }
 /* the rooftop sign sits at the very top of the last stills: from the climb-out on, the picture slides down by the header's height so the sign clears it */
 let hdrH = 0, dropPx = 0; function measure() { const hd = document.querySelector('.hdr'), w = stage.clientWidth, h = stage.clientHeight, s = Math.max(w / cv.width, h / cv.height) || 1; hdrH = hd && getComputedStyle(hd).display !== 'none' ? hd.offsetHeight + 8 : 0; dropPx = hdrH ? Math.min(cv.height * .14, (cv.height * s - h) / 2 / s + hdrH / s) : 0; lastKey = ''; }
 const drop = t => dropPx * page.ss(9.42, 9.78, t);
-function paint() { const [lo, hi] = near(disp); if (lo < 0 && hi < 0) return false; let a = lo < 0 ? 1 : hi < 0 ? 0 : clamp((disp - lo) / (hi - lo)); if (a < .004) a = 0; if (a > .996) a = 1; if (lo >= 0 && hi - lo > 1) miss++;
+function paint() { let [lo, hi] = near(disp); if ((lo < 0 || disp - lo > 6) && (hi < 0 || hi - disp > 6)) { let b = -1; for (const s of M.stops) if (bmps.has(s) && (b < 0 || Math.abs(s - disp) < Math.abs(b - disp))) b = s; if (b >= 0) { lo = b; hi = -1; } } /* photos still arriving: show the nearest stop's photo, so the picture always matches the card */ if (lo < 0 && hi < 0) return false; let a = lo < 0 ? 1 : hi < 0 ? 0 : clamp((disp - lo) / (hi - lo)); if (a < .004) a = 0; if (a > .996) a = 1; if (lo >= 0 && hi - lo > 1) miss++;
   const fu = fly && fly.go ? fly.u * fly.u * (3 - 2 * fly.u) : 0, key = lo + ':' + hi + ':' + a.toFixed(3) + ':' + fu.toFixed(3) + ':' + drop(T).toFixed(1); if (key === lastKey) return true; lastKey = key; const w = cv.width, h = cv.height;
   const sy = drop(T), put = (b, al, y) => { ctx.globalAlpha = al; if (y > .5) { ctx.drawImage(b, 0, 0, b.width, 2, 0, 0, w, y + 1); ctx.drawImage(b, 0, y, w, h); } else ctx.drawImage(b, 0, 0, w, h); };
   if (a < 1) put(bmps.get(lo), 1, sy); if (a > 0) put(bmps.get(hi), a, sy);
@@ -63,7 +63,7 @@ function loop(now) {
 }
 window.__fly = (t, done) => { fly = { t, f: rest(t2f(t)), done, u: 0, go: false, t0: performance.now() }; pump(); decode(); };
 window.__info = () => ({ mode: 'reel', set, T, frame: +disp.toFixed(2), frames: N, loaded: blobs.filter(Boolean).length, decoded: bmps.size, miss, lite: set === 'm' });
-fetch('/fly/frames/manifest.json?v=f6aa2a564e').then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => {
+fetch('/fly/frames/manifest.json?v=c02a67f9e7').then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => {
   if (!m || !m.total || !m.T || !m.counts || m.T.length !== m.counts.length + 1) throw 0; M = m; N = m.total; has = [...m.has].map(c => c === '1'); window.__T = window.__T === undefined ? null : window.__T;
   pick(); pace(); T = page.target(); disp = rest(t2f(T)); pump();
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { pick(); place(); measure(); pump(); }, 120); });
