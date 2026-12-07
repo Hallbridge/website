@@ -1,5 +1,5 @@
 (function () {
-const BUILD = 'c02a67f9e7'; window.__build = BUILD;
+const BUILD = 'f1af50763e'; window.__build = BUILD;
 /* stale or broken 3D: refetch the page once under a fresh URL, and if that does not help show the stills instead of a black canvas */
 window.__toStills = function () { const r = document.documentElement; r.classList.remove('film', 'ready'); r.classList.add('stills'); window.__filmReady = false; window.__stills && window.__stills(); };
 window.__stale = function () { try { if (!sessionStorage.getItem('hb-refetch')) { sessionStorage.setItem('hb-refetch', '1'); const u = new URL(location.href); u.searchParams.set('b', Date.now()); location.replace(u.href); return; } } catch (e) {} window.__toStills(); };
