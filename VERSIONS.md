@@ -50,3 +50,9 @@ Photos in assets/img are from Unsplash (free for commercial use, no attribution 
 | v4.1-smooth-bridge | 2026-11-30 | Bridge logo redrawn as one clean shape with one continuous fade (header, footer, browser icons, link preview og-image-v7, signature image sig-bridge-smooth.png). No layout or wording changes. Before this: tag pre-smooth-bridge. |
 | v4.2-copper | 2026-11-30 | Bridge logo in one copper (flat copper in header, footer and tab icons; copper foil in phone icon, link preview og-image-v8). New signature image sig-copper.png. No layout or wording changes. Before this: tag pre-copper. |
 | v4.3-clean-neon | 2026-11-30 | Hallbridge Digital neon bridge redrawn clean (cables stop at the towers, simpler version at small sizes): header, intro animation, favicon, phone icon, link preview og-hallbridge-digital-20261130b, feedback page, home page Digital card, signature images sig-hd-*-clean.png. Before this: tag pre-clean-neon. |
+
+## 2026-12-06: home flyover goes live
+Home (/) replaced by the photo-real scroll flyover (built in lab 101-hallbridge-site-hop, build f6aa2a564e; runtime in /fly/).
+Saved: previous live tree ~/Developer/_backups/hallbridge-site-LIVE-113b6ae-20261206-before-flyover.tgz, git tag live-113b6ae-before-flyover,
+old home ~/Developer/_backups/hallbridge-home-hybrid-113b6ae-20261206.html, every flyover version ~/Developer/_backups/lab101-flyover-FINAL-20261206-stills-and-all-versions.tgz.
+Rollback: revert this commit (or redeploy 113b6ae).

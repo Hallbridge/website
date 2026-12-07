@@ -42,3 +42,9 @@
   to = "/digital/"
   status = 301
   force = true
+
+# Home flyover (12/2026): frames and stills are re-used filenames, versioned by ?v=; keep the cache short.
+[[headers]]
+  for = "/fly/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
