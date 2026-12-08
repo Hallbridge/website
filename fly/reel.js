@@ -1,7 +1,7 @@
 /* Hallbridge flyover, footage mode: the Higgsfield clips as one scroll-scrubbed frame sequence on a 2D canvas.
    Frames come from tools/frames.py (the frames manifest). The page logic (cards, dots, pace) is shared with the 3D scene through window.__page. */
 (function () {
-const BUILD = 'f1af50763e'; const root = document.documentElement, page = window.__page;
+const BUILD = '4142fa83be'; const root = document.documentElement, page = window.__page;
 if (!page || window.__build !== BUILD) { window.__stale && window.__stale(); return; }
 const { clamp, END } = page, cv = document.getElementById('reel'), stage = cv.parentNode, ctx = cv.getContext('2d', { alpha: false });
 const toStills = () => { dead = true; window.__toStills && window.__toStills(); };
@@ -63,7 +63,7 @@ function loop(now) {
 }
 window.__fly = (t, done) => { fly = { t, f: rest(t2f(t)), done, u: 0, go: false, t0: performance.now() }; pump(); decode(); };
 window.__info = () => ({ mode: 'reel', set, T, frame: +disp.toFixed(2), frames: N, loaded: blobs.filter(Boolean).length, decoded: bmps.size, miss, lite: set === 'm' });
-fetch('/fly/frames/manifest.json?v=f1af50763e').then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => {
+fetch('/fly/frames/manifest.json?v=4142fa83be').then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => {
   if (!m || !m.total || !m.T || !m.counts || m.T.length !== m.counts.length + 1) throw 0; M = m; N = m.total; has = [...m.has].map(c => c === '1'); window.__T = window.__T === undefined ? null : window.__T;
   pick(); pace(); T = page.target(); disp = rest(t2f(T)); pump();
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { pick(); place(); measure(); pump(); }, 120); });
